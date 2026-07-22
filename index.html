@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài đọc song ngữ</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background-color: #ffd6ba;
+  padding: 15px;
+  color: #7a4e3e;
+}
+
+.header-left {
+  position: absolute;
+  left: 15px;
+}
+
+.header-left a {
+  text-decoration: none;
+  color: #7a4e3e;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.header-left a:hover {
+  color: #ff6b6b;
+}
+
+.header-center {
+  font-size: 28px;
+  text-align: center;
+  padding: 0 120px; /* chừa chỗ cho Home */
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+body {
+  font-family: Arial;
+  background-color: #fff8f0;
+  margin: 0;
+  text-align: center;
+}
+
+/* HEADER */
+header {
+  background-color: #ffd6ba;
+  padding: 15px;
+  color: #7a4e3e;
+}
+
+.header-center {
+  font-size: 28px;
+}
+
+/* BUTTON */
+.controls {
+  margin: 20px;
+}
+
+button {
+  padding: 10px 16px;
+  margin: 5px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  background-color: #a0e7e5;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #ffb3ba;
+}
+
+/* CONTENT */
+.container {
+  width: 80%;
+  margin: auto;
+  text-align: left;
+  font-size: 22px;
+}
+
+.pair {
+  margin-bottom: 12px;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.pair.active {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  transform: scale(1.02);
+}
+
+.speaker-icon{
+  float:right;
+  cursor:pointer;
+  color:#4a7c59;
+  margin-left:10px;
+}
+
+.speaker-icon:hover{
+  color:#ff6b6b;
+}
+
+/* EN */
+.en {
+  background: #d8f3dc;
+  padding: 12px;
+}
+
+/* VI */
+.vi {
+  background: #e3fdfd;
+  padding: 12px;
+  font-style: italic;
+  display: none;
+}
+
+/* footer */
+footer {
+  margin-top: 30px;
+  padding: 20px;
+  background: #fff0e1;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+
+  header{
+    padding: 12px 10px;
+  }
+
+  .header-left{
+    left: 10px;
+    top: 12px;
+  }
+
+  .header-left a{
+    font-size: 16px;
+  }
+
+  .header-center{
+    font-size: 18px;
+    line-height: 1.4;
+    padding: 0 70px; /* tránh đè vào Home */
+    white-space: normal;
+    word-break: break-word;
+  }
+
+  .container{
+    width: 95%;
+    font-size: 18px;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-left">
+    <a href="https://ketng91.github.io/khoathpt_Docsongngutubaihoc/">
+      <i class="fa-solid fa-house"></i> Home
+    </a>
+  </div>
+
+  <div class="header-center">
+    QUEENS OF THE WORLD
+  </div>
+</header>
+
+<div class="controls">
+  <button onclick="autoPlay()">▶ Auto đọc</button>
+  <button onclick="stopAuto()">⏹ Dừng</button>
+
+<button onclick="toggleAllVI()" id="toggleBtn">Hiện bản dịch</button>
+</div>
+
+<div class="container">
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    Queens of the World
+  </div>
+  <div class="vi">
+    Những Nữ Hoàng Nổi Tiếng Của Thế Giới
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    It is said that women can rule kingdoms, and some of them actually did.
+  </div>
+  <div class="vi">
+    Người ta thường nói rằng phụ nữ cũng có thể cai trị các vương quốc, và thực tế đã có nhiều người làm được điều đó.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    Below are three of the most famous queens in world history.
+  </div>
+  <div class="vi">
+    Dưới đây là ba trong số những nữ hoàng nổi tiếng nhất trong lịch sử thế giới.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    Cleopatra VII (69 BC–30 BC)
+  </div>
+  <div class="vi">
+    Cleopatra VII (69 TCN – 30 TCN)
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    The queen of ancient Egypt (ruling from 51 BC to 30 BC) was most famous for her determination and beauty.
+  </div>
+  <div class="vi">
+    Nữ hoàng của Ai Cập cổ đại (trị vì từ năm 51 TCN đến 30 TCN) nổi tiếng nhất với sự quyết tâm và vẻ đẹp của mình.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    She was also very intelligent and well educated, and could speak nine languages.
+  </div>
+  <div class="vi">
+    Bà cũng rất thông minh, được giáo dục bài bản và có thể nói chín ngôn ngữ.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    Under her rule, Egypt was a rich nation and remained independent from the expanding Roman Empire.
+  </div>
+  <div class="vi">
+    Dưới sự trị vì của bà, Ai Cập là một quốc gia giàu mạnh và vẫn giữ được nền độc lập trước sự bành trướng của Đế chế La Mã.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    Elizabeth I (1533–1603)
+  </div>
+  <div class="vi">
+    Elizabeth I (1533–1603)
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    Queen Elizabeth I ruled England for 45 years (1558–1603).
+  </div>
+  <div class="vi">
+    Nữ hoàng Elizabeth I cai trị nước Anh trong 45 năm (1558–1603).
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    She was admired for her strong determination and intelligence.
+  </div>
+  <div class="vi">
+    Bà được ngưỡng mộ bởi ý chí kiên cường và trí thông minh.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    Elizabeth could speak and write five languages, and even translated lengthy texts into French, Italian, and Latin.
+  </div>
+  <div class="vi">
+    Elizabeth có thể nói và viết năm ngôn ngữ, thậm chí còn dịch những văn bản dài sang tiếng Pháp, tiếng Ý và tiếng Latinh.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    She is considered one of the most successful queens in British history.
+  </div>
+  <div class="vi">
+    Bà được xem là một trong những nữ hoàng thành công nhất trong lịch sử nước Anh.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    She defeated the powerful Spanish Navy in 1588 and encouraged the development of the arts.
+  </div>
+  <div class="vi">
+    Bà đã đánh bại hạm đội hùng mạnh của Tây Ban Nha vào năm 1588 và thúc đẩy sự phát triển của nghệ thuật.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    She refused to get married.
+  </div>
+  <div class="vi">
+    Bà từ chối kết hôn.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    Catherine II (1729–1796)
+  </div>
+  <div class="vi">
+    Catherine II (1729–1796)
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    Catherine II was a minor German princess who became known as Catherine the Great and ruled Russia from 1762 to 1796.
+  </div>
+  <div class="vi">
+    Catherine II vốn là một công chúa nhỏ của Đức, sau này được biết đến với danh hiệu Catherine Đại đế và cai trị nước Nga từ năm 1762 đến 1796.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    She was intelligent, ambitious, and dedicated to her adopted country.
+  </div>
+  <div class="vi">
+    Bà thông minh, đầy tham vọng và hết lòng cống hiến cho đất nước mà mình lựa chọn.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    She expanded the Russian Empire, adding an area of more than 500,000 square kilometres.
+  </div>
+  <div class="vi">
+    Bà đã mở rộng Đế quốc Nga, bổ sung hơn 500.000 kilômét vuông lãnh thổ.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    She improved education for children and women, and opened the first school for girls in Russia.
+  </div>
+  <div class="vi">
+    Bà cải thiện nền giáo dục dành cho trẻ em và phụ nữ, đồng thời mở trường học đầu tiên dành cho nữ sinh ở Nga.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    During her time there were also great developments in architecture, trade, and culture.
+  </div>
+  <div class="vi">
+    Trong thời kỳ trị vì của bà, kiến trúc, thương mại và văn hóa của nước Nga cũng đạt được nhiều bước phát triển vượt bậc.
+  </div>
+</div>
+
+</div>
+<footer>© Lớp Anh thầy Kết</footer>
+
+<script>
+let showAll = false;
+
+function toggleAllVI() {
+  const viList = document.querySelectorAll('.vi');
+  const btn = document.getElementById('toggleBtn');
+
+  showAll = !showAll;
+
+  viList.forEach(v => {
+    v.style.display = showAll ? 'block' : 'none';
+  });
+
+  btn.innerText = showAll ? 'Ẩn bản dịch' : 'Hiện bản dịch';
+}
+
+/* ===== TOGGLE DỊCH TỪNG CÂU ===== */
+function toggleVI(el) {
+  const vi = el.querySelector('.vi');
+  vi.style.display = (vi.style.display === 'block') ? 'none' : 'block';
+}
+
+/* ===== SPEECH ===== */
+function speak(text){
+
+  speechSynthesis.cancel();
+
+  const utter =
+    new SpeechSynthesisUtterance(text);
+
+  utter.lang = "en-US";
+  utter.rate = 0.9;
+  utter.pitch = 1.1;
+  utter.volume = 1;
+
+  const voices = speechSynthesis.getVoices();
+
+  const femaleVoice =
+      voices.find(v => v.name.includes("Jenny")) ||
+      voices.find(v => v.name.includes("Aria")) ||
+      voices.find(v => v.name.includes("Zira")) ||
+      voices.find(v => v.name.includes("Samantha")) ||
+      voices.find(v => v.name.includes("Google UK English Female")) ||
+      voices.find(v => v.lang === "en-US");
+
+  if(femaleVoice){
+      utter.voice = femaleVoice;
+  }
+
+  speechSynthesis.speak(utter);
+}
+/* DOUBLE CLICK ĐỂ NGHE */
+document.querySelectorAll('.pair').forEach(pair => {
+  pair.addEventListener('dblclick', () => {
+    const text = pair.querySelector('.en').innerText;
+    speechSynthesis.cancel();
+    speak(text);
+  });
+});
+
+/* ===== AUTO ĐỌC ===== */
+let index = 0;
+let autoReading = false;
+
+function autoPlay() {
+
+  const pairs = document.querySelectorAll('.pair');
+
+  speechSynthesis.cancel();
+
+  autoReading = true;
+  index = 0;
+
+  readNext();
+
+  function readNext() {
+
+    if (!autoReading || index >= pairs.length) {
+      autoReading = false;
+      return;
+    }
+
+    const text =
+      pairs[index].querySelector('.en').innerText
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    const utter =
+      new SpeechSynthesisUtterance(text);
+
+    utter.lang = "en-US";
+    utter.rate = 0.9;
+    utter.pitch = 1.1;
+    utter.volume = 1;
+
+    const voices = speechSynthesis.getVoices();
+
+    const femaleVoice =
+      voices.find(v => v.name.includes("Jenny")) ||
+      voices.find(v => v.name.includes("Aria")) ||
+      voices.find(v => v.name.includes("Zira")) ||
+      voices.find(v => v.name.includes("Samantha")) ||
+      voices.find(v => v.name.includes("Google UK English Female")) ||
+      voices.find(v => v.lang === "en-US");
+
+    if (femaleVoice) {
+      utter.voice = femaleVoice;
+    }
+
+    utter.onend = () => {
+
+      if (!autoReading) return;
+
+      index++;
+
+      setTimeout(() => {
+        readNext();
+      }, 700); // nghỉ 0.7 giây giữa các câu
+
+    };
+
+    speechSynthesis.speak(utter);
+  }
+}
+
+function stopAuto() {
+  autoReading = false;
+  speechSynthesis.cancel();
+}
+
+document.querySelectorAll('.en').forEach(en => {
+
+  const text = en.innerText.trim();
+
+  const icon = document.createElement('i');
+
+  icon.className =
+    'fa-solid fa-volume-high speaker-icon';
+
+  icon.onclick = function(e){
+    e.stopPropagation();
+    speak(text);
+  };
+
+  en.appendChild(icon);
+
+});
+
+speechSynthesis.onvoiceschanged = () => {
+  speechSynthesis.getVoices();
+};
+
+</script>
+
+</body>
+</html>
